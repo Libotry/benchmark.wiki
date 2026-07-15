@@ -68,9 +68,14 @@ Prefix Cache 的价值在于复用相同前缀对应的 KV Cache，避免重复�
 #### 1.3.1 功能目标
 
 ```text
-1. 支持随机 token 公共前缀测试；
+1. 支持随机 token 公共前缀测试； 
 2. 支持从真实数据集中抽取固定长度文本作为公共前缀；
 3. 支持多个公共前缀，即 num_prefix / prefix_num 场景；
+
+前缀长度可以指定，多前缀（同一个），
+可以支持变长（模拟的长度和数据分布是能匹配的上的）
+
+
 4. 支持 repeat_rate、prefix_len、suffix_len、output_len、request_count、seed 等参数；
 5. 支持请求顺序 shuffle、group、interleave 等发送策略；
 6. 支持 cold run、warmup run、hot run、compare run 分阶段执行；
