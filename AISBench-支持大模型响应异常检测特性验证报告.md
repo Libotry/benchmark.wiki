@@ -97,7 +97,7 @@ ais_bench \
 
 #### 3.1.1 重复输出（repetition）
 
-![image-20260806203139085](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260806203139085.png)
+![image-20260806203139085](images/image-20260806203139085.png)
 
 **场景描述**：通过构造会触发重复输出的输入，验证 msProbe 对循环 token 序列的识别能力。
 
@@ -109,7 +109,7 @@ ais_bench \
 
 #### 3.1.2 生僻字符（rare_character）
 
-![image-20260806203526386](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260806203526386.png)
+![image-20260806203526386](images/image-20260806203526386.png)
 
 **场景描述**：构造含生僻 Unicode 字符的输出，验证模块对低频字符的识别。
 
@@ -120,7 +120,7 @@ ais_bench \
 
 #### 3.1.3 输出乱码（garbled）
 
-![image-20260806203808737](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260806203808737.png)
+![image-20260806203808737](images/image-20260806203808737.png)
 
 **场景描述**：通过异常输入诱发模型输出不可读文本。
 
@@ -132,7 +132,7 @@ ais_bench \
 
 #### 3.1.4 token 概率 NaN（nan_value）
 
-![image-20260806204100329](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260806204100329.png)
+![image-20260806204100329](images/image-20260806204100329.png)
 
 **场景描述**：模拟推理框架返回的 `top-k logprobs` 中出现 `NaN` 数值。
 
@@ -150,7 +150,7 @@ ais_bench \
 
 > 验证目标：推理被强制中断后，使用 `--reuse` 复用工作目录，能否继承已完成检测结果并继续推进。
 
-![image-20260814093332093](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260814093332093.png)
+![image-20260814093332093](images/image-20260814093332093.png)
 
 **场景描述**：
 
@@ -179,7 +179,7 @@ ais_bench \
 
 > 验证目标：异常检测日志按"模型 / 数据集"粒度落盘，便于定位。
 
-![image-20260814103845763](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260814103845763.png)
+![image-20260814103845763](images/image-20260814103845763.png)
 
 **结果说明**：
 
@@ -195,7 +195,7 @@ ais_bench \
 
 > 验证目标：检测结果文件结构、字段符合设计，且 staging 与最终归档目录符合预期。
 
-![image-20260814104540996](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260814104540996.png)
+![image-20260814104540996](images/image-20260814104540996.png)
 
 **目录结构**（`response_anomaly/vllm-api-general-chat/`）：
 
@@ -206,7 +206,7 @@ ais_bench \
 └── payload_staging/     # 推理过程中临时使用的 staging
 ```
 
-![image-20260814104443297](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260814104443297.png)
+![image-20260814104443297](images/image-20260814104443297.png)
 
 **`gsm8k.jsonl` 内容示例**（每行一个 Case）：
 
@@ -242,7 +242,7 @@ ais_bench \
 
 #### 3.5.1 `--mode eval`
 
-![image-20260818104515331](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260818104515331.png)
+![image-20260818104515331](images/image-20260818104515331.png)
 
 ```
 AISBenchConfigError: response anomaly detection is not supported in mode 'eval';
@@ -251,7 +251,7 @@ supported modes are 'all', 'infer' and 'infer_judge'.
 
 #### 3.5.2 `--mode perf`
 
-![image-20260818104559256](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260818104559256.png)
+![image-20260818104559256](images/image-20260818104559256.png)
 
 ```
 AISBenchConfigError: response anomaly detection is not supported in mode 'perf';
@@ -274,7 +274,7 @@ supported modes are 'all', 'infer' and 'infer_judge'.
 
 #### 3.6.1 `retention=all` + `--mode infer`
 
-![image-20260818104416415](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260818104416415.png)
+![image-20260818104416415](images/image-20260818104416415.png)
 
 **结果说明**：
 
@@ -285,7 +285,7 @@ supported modes are 'all', 'infer' and 'infer_judge'.
 
 #### 3.6.2 `retention=none`（1319 条全量）
 
-![image-20260818151523216](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260818151523216.png)
+![image-20260818151523216](images/image-20260818151523216.png)
 
 **结果说明**：
 
@@ -312,7 +312,7 @@ supported modes are 'all', 'infer' and 'infer_judge'.
 
 ### 4.2 测试结果
 
-![image-20260819125834047](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260819125834047.png)
+![image-20260819125834047](images/image-20260819125834047.png)
 
 **关闭异常检测**：
 
@@ -323,7 +323,7 @@ supported modes are 'all', 'infer' and 'infer_judge'.
 | 准确率 | `accuracy_gen = 90.30` |
 | ResponseAnomaly 任务 | 无 |
 
-![image-20260819125929624](C:\Users\Libo\AppData\Roaming\Typora\typora-user-images\image-20260819125929624.png)
+![image-20260819125929624](images/image-20260819125929624.png)
 
 **开启异常检测**：
 
